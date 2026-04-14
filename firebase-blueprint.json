@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Bible Message",
+      "description": "Daily Bible verse and reflections",
+      "type": "object",
+      "properties": {
+        "verse": { "type": "string", "description": "The Bible verse text" },
+        "reference": { "type": "string", "description": "The Bible reference (e.g., John 3:16)" },
+        "content": { "type": "string", "description": "Optional reflections or sermon notes" },
+        "language": { "type": "string", "description": "Language of the message", "enum": ["English", "Hindi", "Marathi"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["verse", "reference", "createdAt"]
+    },
+    "Video": {
+      "title": "YouTube Video",
+      "description": "Sermon or worship video from YouTube",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the video" },
+        "youtubeUrl": { "type": "string", "description": "Full YouTube URL" },
+        "videoId": { "type": "string", "description": "Extracted YouTube video ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "youtubeUrl", "videoId", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "Gallery Image",
+      "description": "Image from church events",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string", "description": "URL of the image" },
+        "caption": { "type": "string", "description": "Optional caption for the image" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["imageUrl", "createdAt"]
+    },
+    "User": {
+      "title": "User Profile",
+      "description": "User profile and role information",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Scheduled events and announcements",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the announcement" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "eventDate": { "type": "string", "format": "date-time", "description": "When the event takes place" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "eventDate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": { "schema": "Message", "description": "Collection of daily Bible messages" },
+    "/videos/{videoId}": { "schema": "Video", "description": "Collection of sermon videos" },
+    "/gallery/{itemId}": { "schema": "GalleryItem", "description": "Collection of gallery images" },
+    "/users/{userId}": { "schema": "User", "description": "User profiles and roles" },
+    "/announcements/{announcementId}": { "schema": "Announcement", "description": "Scheduled events and announcements" }
+  }
+}
